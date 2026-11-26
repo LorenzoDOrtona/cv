@@ -155,7 +155,7 @@ projects:
         new_tab: true
 
 skills:
-  programming: ["Python (advanced)", "C (intermediate)", "C++", "Go", "Java", "SQL"]
+  programming: ["Python", "C", "C++", "Go", "Java", "SQL"]
   automation: ["Docker", "Kubernetes (k3s)", "CI/CD (GitHub Actions)", "Selenium"]
   languages: ["Italian (Native)", "English (Advanced – TOEIC 920/990)"]
   core: ["Algorithms & Data Structures", "Distributed Systems", "Linux"]
