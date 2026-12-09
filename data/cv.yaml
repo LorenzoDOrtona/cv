@@ -101,6 +101,12 @@ open_source:
     url: "https://github.com/eth-easl/dandelion/pull/139"
     description: "Diagnosed a constant ~40 ms stall on multi-item responses (Nagle + delayed ACK) and fixed it with TCP_NODELAY (merged)."
     cv: true
+  # Kept on the site only until merged: the PDF and the "Open source" cards list merged work.
+  # When it is merged, set cv: true and change "(PR open)" to "(merged)".
+  - project: "AutoDock Vina (Forli Lab)"
+    url: "https://github.com/forlilab/AutoDock-Vina/pull/490"
+    description: "Kept the per-atom force in a register in the hottest pair-force loop, removing a dependency through memory: −6.4% cycles on Apple M2 and bit-identical results on 8 docking runs (PR open)."
+    cv: false
   # Kept on the site only: low-impact (test coverage), not worth PDF space next to DuckDB.
   - project: "Prometheus (CNCF)"
     url: "https://github.com/prometheus/prometheus/pull/18599"
