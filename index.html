@@ -1,419 +1,461 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lorenzo D’Ortona — Portfolio</title>
-  <meta name="description" content="Portfolio di Lorenzo
-D’Ortona: progetti, esperienza e contatti. M.Sc. CS student ·
-Distributed Systems &amp; Systems Programming · Go, C, Python" />
-  
+  <title>Lorenzo D’Ortona — Systems &amp; Data Infrastructure</title>
+  <meta name="description" content="Lorenzo D’Ortona: Systems and data
+infrastructure: runtimes, databases and distributed
+systems. Open source contributions, projects, experience and contact." />
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #09090b;
       --fg: #fafafa;
       --muted: #a1a1aa;
+      --faint: #71717a;
       --acc: #8b5cf6;
-      --acc-soft: rgba(139, 92, 246, 0.1);
+      --acc-soft: rgba(139, 92, 246, 0.12);
       --card: #121215;
       --border: #27272a;
-      --max: 1100px;
+      --max: 1040px;
       --font-main: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
-    * { box-sizing: border-box; transition: all 0.2s ease; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { 
-      margin: 0; padding: 0; 
-      background: var(--bg); color: var(--fg); 
+    body {
+      margin: 0;
+      background: var(--bg); color: var(--fg);
       font: 16px/1.6 var(--font-main);
       -webkit-font-smoothing: antialiased;
     }
-
-    a { color: var(--fg); text-decoration: none; }
+    a { color: var(--fg); text-decoration: none; transition: color .15s ease; }
     a:hover { color: var(--acc); }
+    strong { color: var(--fg); font-weight: 600; }
 
-    header { 
+    /* Header */
+    header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(9, 9, 11, 0.8); 
-      backdrop-filter: blur(12px); 
-      border-bottom: 1px solid var(--border); 
+      background: rgba(9, 9, 11, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    nav { 
-      max-width: var(--max); margin: 0 auto; 
-      display: flex; align-items: center; justify-content: space-between; 
-      padding: 16px 24px; 
+    nav {
+      max-width: var(--max); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 24px;
     }
-    nav .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.5px; }
-    nav .links a { margin-left: 20px; font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+    nav .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.3px; white-space: nowrap; }
+    nav .links { display: flex; gap: 22px; }
+    nav .links a { font-size: 0.9rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
     nav .links a:hover { color: var(--fg); }
 
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 40px 24px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
     /* Hero */
-    .hero { padding: 80px 0; max-width: 800px; }
-    .badge { 
-      display: inline-block; padding: 4px 12px; 
-      background: var(--acc-soft); border: 1px solid var(--acc);
-      border-radius: 999px; color: var(--acc); 
-      font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
+    .hero { padding: 96px 0 72px; max-width: 760px; }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 0.85rem; color: var(--acc);
+      margin: 0 0 18px; letter-spacing: -0.2px;
     }
-    h1 { font-size: 3.5rem; line-height: 1.1; margin: 0 0 24px; font-weight: 800; letter-spacing: -2px; }
-    p.lead { font-size: 1.25rem; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
-    
+    h1 { font-size: 3.4rem; line-height: 1.05; margin: 0 0 22px; font-weight: 800; letter-spacing: -2px; }
+    .tagline { font-size: 1.35rem; line-height: 1.45; color: var(--fg); margin: 0 0 22px; font-weight: 500; letter-spacing: -0.3px; }
+    p.lead { font-size: 1.05rem; color: var(--muted); margin: 0 0 12px; line-height: 1.65; }
+
     .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn { 
-      padding: 12px 20px; border: 1px solid var(--border); 
-      border-radius: 10px; background: var(--card); 
-      font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--card);
+      font-weight: 600; font-size: 0.92rem;
+      transition: border-color .15s ease, transform .15s ease, opacity .15s ease;
     }
-    .btn:hover { border-color: var(--muted); transform: translateY(-2px); }
-    .btn.primary { 
-      background: var(--fg); color: var(--bg); border: none;
-    }
-    .btn.primary:hover { opacity: 0.9; }
+    .btn:hover { border-color: var(--muted); color: var(--fg); transform: translateY(-1px); }
+    .btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .btn.primary:hover { opacity: 0.9; color: var(--bg); }
 
     /* Sections */
-    section { padding: 60px 0; border-bottom: 1px solid var(--border); }
-    section:last-of-type { border-bottom: none; }
-    h2 { font-size: 1.8rem; margin: 0 0 32px; font-weight: 700; letter-spacing: -0.5px; }
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    h2 { font-size: 1.6rem; margin: 0; font-weight: 700; letter-spacing: -0.5px; }
+    .section-note { color: var(--faint); font-size: 0.9rem; }
+    .label {
+      display: block; font-weight: 600; font-size: 0.78rem; margin: 0 0 12px;
+      color: var(--faint); text-transform: uppercase; letter-spacing: 1.2px;
+    }
 
-    /* Projects Grid */
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .card { 
-      background: var(--card); border: 1px solid var(--border); 
-      border-radius: 20px; padding: 28px; 
-      display: flex; flex-direction: column; gap: 16px;
-      position: relative; overflow: hidden;
+    /* Open source: list of contributions */
+    .contribs { display: flex; flex-direction: column; gap: 14px; }
+    .contrib {
+      display: grid; grid-template-columns: 250px 1fr auto; gap: 20px; align-items: baseline;
+      padding: 20px 24px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 14px;
+      transition: border-color .15s ease;
     }
-    .card:hover { 
-      border-color: var(--acc); 
-      transform: translateY(-6px);
-      box-shadow: 0 12px 30px -10px rgba(0,0,0,0.5);
+    .contrib:hover { border-color: var(--acc); }
+    .contrib .project { font-weight: 700; }
+    .contrib .desc { color: var(--muted); font-size: 0.95rem; }
+    .contrib .pr { font-family: var(--font-mono); font-size: 0.82rem; white-space: nowrap; color: var(--acc); }
+    .contrib .pr:hover { color: var(--fg); }
+    .minor { margin-top: 22px; color: var(--faint); font-size: 0.9rem; }
+    .minor a { color: var(--muted); border-bottom: 1px dotted var(--faint); }
+    .minor a:hover { color: var(--fg); }
+
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: border-color .15s ease, transform .15s ease;
     }
-    .card h3 { margin: 0; font-size: 1.3rem; font-weight: 700; }
-    .card .meta { 
-      font-family: var(--font-mono); font-size: 0.8rem; 
-      color: var(--acc); letter-spacing: -0.2px;
-    }
+    .card:hover { border-color: var(--acc); transform: translateY(-3px); }
+    .card h3 { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.2px; }
+    .meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--acc); }
     .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
-    .card .links { display: flex; gap: 16px; font-weight: 600; font-size: 0.9rem; }
+    .card .links, .small .links { display: flex; gap: 16px; font-weight: 600; font-size: 0.88rem; }
 
-    /* Experience Timeline */
-    .exp-item { margin-bottom: 40px; display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
-    .exp-date { color: var(--muted); font-family: var(--font-mono); font-size: 0.9rem; }
-    .exp-content h3 { margin: 0 0 4px; font-size: 1.15rem; }
-    .exp-company { color: var(--acc); font-weight: 600; margin-bottom: 12px; display: block; }
+    .small-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .small {
+      border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .small h4 { margin: 0; font-size: 0.98rem; font-weight: 600; }
+    .small p { margin: 0; color: var(--faint); font-size: 0.86rem; flex-grow: 1; }
+
+    /* Experience */
+    .exp-item { display: grid; grid-template-columns: 180px 1fr; gap: 24px; margin-bottom: 36px; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-date { color: var(--faint); font-family: var(--font-mono); font-size: 0.85rem; padding-top: 3px; }
+    .exp-content h3 { margin: 0 0 2px; font-size: 1.1rem; }
+    .exp-company { color: var(--acc); font-weight: 500; font-size: 0.95rem; display: block; margin-bottom: 10px; }
     .exp-bullets { margin: 0; padding-left: 18px; color: var(--muted); }
-    .exp-bullets li { margin-bottom: 8px; }
+    .exp-bullets li { margin-bottom: 6px; }
 
-    /* Skills/About */
-    .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    /* About / education / skills */
+    .about-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; }
+    .about-text { color: var(--muted); margin: 0 0 32px; }
+    .edu { margin-bottom: 18px; }
+    .edu .deg { font-weight: 600; font-size: 0.98rem; }
+    .edu .where { color: var(--muted); font-size: 0.9rem; }
+    .edu .honors { color: var(--faint); font-size: 0.85rem; margin-top: 2px; }
     .skills-group { margin-bottom: 24px; }
-    .skills-label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { background: var(--card); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+    .tag {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 6px; font-size: 0.84rem; font-weight: 500;
+    }
+    .tag.acc { border-color: rgba(139, 92, 246, 0.45); background: var(--acc-soft); }
 
-    footer { border-top: 1px solid var(--border); padding: 40px 0; background: #050507; }
-    .foot { max-width: var(--max); margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; color: var(--muted); font-size: 0.9rem; }
+    /* Contact */
+    .contact p { color: var(--muted); max-width: 620px; margin: 0 0 24px; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0; }
+    .foot { max-width: var(--max); margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; gap: 16px; color: var(--faint); font-size: 0.88rem; }
+    .foot a { color: var(--faint); }
+    .foot a:hover { color: var(--fg); }
 
     @media (max-width: 900px) {
-      h1 { font-size: 2.8rem; }
-      .grid { grid-template-columns: 1fr; }
-      .about-split { grid-template-columns: 1fr; }
-      .exp-item { grid-template-columns: 1fr; gap: 8px; }
+      h1 { font-size: 2.7rem; }
+      .grid, .about-split { grid-template-columns: 1fr; }
+      .about-split { gap: 32px; }
+      .small-grid { grid-template-columns: 1fr 1fr; }
+      .contrib { grid-template-columns: 1fr; gap: 6px; }
+      .exp-item { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media (max-width: 560px) {
+      nav .links { display: none; }
+      .hero { padding: 64px 0 48px; }
+      h1 { font-size: 2.3rem; letter-spacing: -1.2px; }
+      .tagline { font-size: 1.15rem; }
+      .small-grid { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; gap: 4px; }
+      .foot { flex-direction: column; }
     }
   </style>
 </head>
 <body>
   <header>
     <nav>
-      <div class="brand">Lorenzo D’Ortona</div>
+      <a class="brand" href="#top">Lorenzo D’Ortona</a>
       <div class="links">
-        <a href="#progetti">Projects</a>
-        <a href="#esperienza">Experience</a>
-        <a href="#contatti">Contact</a>
+        <a href="#opensource">Open source</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </div>
     </nav>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="top">
     <!-- HERO -->
-    <section class="hero">
-      <span class="badge">M.Sc. CS student · Distributed Systems &amp;
-Systems Programming · Go, C, Python</span>
-      <h1>Build clean, fast, useful software.</h1>
+    <div class="hero">
+      <p class="eyebrow">Milan, Italy · Gothenburg, Sweden (exchange,
+Jan–Jun 2027)</p>
+      <h1>Lorenzo D’Ortona</h1>
+      <p class="tagline">Systems and data infrastructure: runtimes,
+databases and distributed systems.</p>
                       <p class="lead">M.Sc. Computer Science and
-Engineering student at Politecnico di Milano, with an exchange semester
-at Chalmers University of Technology (2026–27). Builds software systems
-end to end, from Linux kernel drivers to distributed backends deployed
-on self-hosted Kubernetes.</p>
-                <p class="lead">Merged contributor to DuckDB. Interested
-in building distributed systems, databases, and large-scale data
-processing.</p>
+Engineering student at Politecnico di Milano, with an upcoming exchange
+semester at Chalmers University of Technology (Jan–Jun 2027). Builds
+software systems end to end, from Linux kernel drivers to backends
+deployed on self-hosted Kubernetes.</p>
+                <p class="lead">Merged contributor to DuckDB and to
+Dandelion (ETH Zürich EASL). Interested in building distributed systems,
+databases, and large-scale data processing.</p>
                     <div class="cta">
-        <a class="btn primary" href="#progetti">View projects</a>
-        <a class="btn" href="mailto:contact@lorenzodortona.com">Email me</a>
+        <a class="btn primary" href="cv.pdf" target="_blank" rel="noreferrer">Download CV (PDF)</a>
         <a class="btn" href="https://github.com/LorenzoDOrtona" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn" href="mailto:contact@lorenzodortona.com">Email</a>
         <a class="btn" href="https://www.linkedin.com/in/lorenzo-d-ortona-b4b979333/" target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
-    </section>
+    </div>
 
-    <!-- PROGETTI -->
-        <section id="progetti">
-      <h2>Featured Work</h2>
+    <!-- OPEN SOURCE -->
+        <section id="opensource">
+      <div class="section-head">
+        <h2>Open source</h2>
+        <span class="section-note">Merged pull requests in systems and database codebases</span>
+      </div>
+      <div class="contribs">
+                                <article class="contrib">
+          <div class="project">DuckDB</div>
+          <div class="desc">Added the duckdb_secret_type_parameters()
+system table function, so the parameters each secret type accepts can be
+queried in SQL instead of looked up in the source code (merged).</div>
+          <a class="pr" href="https://github.com/duckdb/duckdb/pull/22564" target="_blank" rel="noreferrer">View PR →</a>
+        </article>
+                                                <article class="contrib">
+          <div class="project">Dandelion (ETH Zürich EASL)</div>
+          <div class="desc">Made the ELF loader honor p_align instead of
+a hardcoded 4 KB, fixing mprotect on aarch64 kernels with larger pages
+(merged).</div>
+          <a class="pr" href="https://github.com/eth-easl/dandelion/pull/132" target="_blank" rel="noreferrer">View PR →</a>
+        </article>
+                <article class="contrib">
+          <div class="project">Dandelion (ETH Zürich EASL)</div>
+          <div class="desc">Diagnosed a constant ~40 ms stall on
+multi-item responses (Nagle + delayed ACK) and fixed it with TCP_NODELAY
+(merged).</div>
+          <a class="pr" href="https://github.com/eth-easl/dandelion/pull/139" target="_blank" rel="noreferrer">View PR →</a>
+        </article>
+                                                                              </div>
+      <p class="minor">Also:
+        <a href="https://github.com/forlilab/AutoDock-Vina/pull/490" target="_blank" rel="noreferrer">AutoDock
+Vina (Forli Lab)</a> — Kept the per-atom force in a register in the
+hottest pair-force loop, removing a dependency through memory: −6.4%
+cycles on Apple M2 and bit-identical results on 8 docking runs (PR
+open). <a href="https://github.com/prometheus/prometheus/pull/18599" target="_blank" rel="noreferrer">Prometheus
+(CNCF)</a> — Improved test coverage for the config validation package
+from 85.4% to 88.8% (PR
+open). <a href="https://github.com/dennwc/varint/pull/4" target="_blank" rel="noreferrer">dennwc/varint</a> — Added
+edge case and overflow tests for ProtoTag and Uvarint encoding, bringing
+coverage to 92.6% (merged). 
+      </p>
+    </section>
+    
+    <!-- PROJECTS -->
+        <section id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+      </div>
       <div class="grid">
-                <article class="card">
-          <div class="meta">Go · React · Docker · Kubernetes (k3s) ·
-CI/CD</div>
-          <h3>Tris Inception — Distributed Game Engine</h3>
-                    <p>Designed and deployed a distributed game engine
-in Go, exploring stateless backend architecture, container orchestration
-with self-hosted Kubernetes (k3s), and fully automated GitOps deployment
-via GitHub Actions. Features Traefik ingress and automated TLS
-certificate provisioning.</p>
-                              <div class="links">
-                          <a href="https://tris.lorenzodortona.com" target="_blank" rel="noreferrer">Demo →</a>
-                          <a href="https://github.com/LorenzoDOrtona/Tris_Inception" target="_blank" rel="noreferrer">Repo →</a>
-                      </div>
+                        <article class="card">
+          <div class="meta">Go · React · PostgreSQL · Ansible</div>
+          <h3>Tris Inception — Multiplayer Game on Self-Hosted k3s</h3>
+          <p>Ultimate Tic-Tac-Toe (multiplayer and bot) with a Go
+backend and ~90% test coverage on the game engine. Runs on a
+self-managed k3s cluster on a VPS provisioned with Ansible: GitOps
+deploys via GitHub Actions and GHCR, SOPS-encrypted secrets, Traefik
+ingress, TLS via cert-manager.</p>
+                    <div class="links">
+            <a href="https://tris.lorenzodortona.com" target="_blank" rel="noreferrer">Demo →</a><a href="https://github.com/LorenzoDOrtona/Tris_Inception" target="_blank" rel="noreferrer">Repo →</a>
+          </div>
                   </article>
-                <article class="card">
+                                <article class="card">
           <div class="meta">C · Linux Kernel · IIO · Regmap · I2C</div>
           <h3>LSM6DSOX — Linux Kernel IIO Driver</h3>
-                    <p>Educational Linux kernel driver for the ST
-LSM6DSOX 6-axis IMU (accelerometer &amp; gyroscope). Integrated with the
-Industrial I/O (IIO) subsystem supporting sysfs direct reads, high-speed
-streaming via triggered kfifo buffers, regmap over I2C, and devm
-resource management.</p>
-                              <div class="links">
-                          <a href="https://github.com/LorenzoDOrtona/lsm6dsox_driver" target="_blank" rel="noreferrer">Repo →</a>
-                      </div>
+          <p>Linux kernel driver for the ST LSM6DSOX 6-axis IMU
+(accelerometer &amp; gyroscope), built for the Advanced Operating
+Systems course and tested on the physical sensor from a VM. Integrated
+with the Industrial I/O (IIO) subsystem: sysfs direct reads, streaming
+via triggered kfifo buffers, regmap over I2C, devm resource
+management.</p>
+                    <div class="links">
+            <a href="https://github.com/LorenzoDOrtona/lsm6dsox_driver" target="_blank" rel="noreferrer">Repo →</a>
+          </div>
                   </article>
-                <article class="card">
+                                                                      </div>
+      <div class="small-grid">
+                
+                
+                
+        <article class="small">
+          <h4>Galaxy Trucker</h4>
           <div class="meta">Java · Java RMI · Socket · Java FX GUI · MVC
 pattern</div>
-          <h3>Galaxy Trucker</h3>
-                    <p>Java client-server implementation of the board
-game Galaxy Trucker using RMI and sockets, with JavaFX GUI and MVC
-architecture. Team project focused on networking, concurrency, and
-software design.</p>
-                              <div class="links">
-                          <a href="https://github.com/LorenzoDOrtona/Galaxy-Trucker" target="_blank" rel="noreferrer">Repo →</a>
-                      </div>
+          <p>Java client-server implementation of the board game Galaxy
+Trucker using RMI and sockets, with JavaFX GUI and MVC architecture.
+Team project focused on networking, concurrency, and software
+design.</p>
+                    <div class="links">
+            <a href="https://github.com/LorenzoDOrtona/Galaxy-Trucker" target="_blank" rel="noreferrer">Repo →</a>
+          </div>
                   </article>
-                <article class="card">
+        
+                
+        <article class="small">
+          <h4>Personal Homelab &amp; Self-Hosted Photos</h4>
           <div class="meta">Linux · Docker · Immich · Tailscale</div>
-          <h3>Personal Homelab &amp; Self-Hosted Photos</h3>
-                    <p>Personal homelab set up to experiment with
-self-hosting and private networking. Installed and ran Immich on a Linux
-server using Docker, with secure remote access from mobile devices via
-Tailscale, focusing on system setup, networking, and data ownership.</p>
-                            </article>
-                <article class="card">
+          <p>Personal homelab set up to experiment with self-hosting and
+private networking. Installed and ran Immich on a Linux server using
+Docker, with secure remote access from mobile devices via Tailscale,
+focusing on system setup, networking, and data ownership.</p>
+                  </article>
+        
+                
+        <article class="small">
+          <h4>Automated Portfolio &amp; CV</h4>
           <div class="meta">GitHub Actions · Pandoc · Tectonic ·
 Cloudflare Pages</div>
-          <h3>Automated Portfolio &amp; CV</h3>
-                    <p>CI/CD pipeline to auto-generate portfolio and CV
-from a single YAML source (GitHub Actions, Cloudflare Pages).</p>
-                              <div class="links">
-                          <a href="https://github.com/LorenzoDOrtona/cv" target="_blank" rel="noreferrer">Repo →</a>
-                      </div>
+          <p>CI/CD pipeline to auto-generate portfolio and CV from a
+single YAML source (GitHub Actions, Cloudflare Pages).</p>
+                    <div class="links">
+            <a href="https://github.com/LorenzoDOrtona/cv" target="_blank" rel="noreferrer">Repo →</a>
+          </div>
                   </article>
+        
               </div>
     </section>
     
     <!-- EXPERIENCE -->
-        <section id="esperienza">
-      <h2>Experience</h2>
-      <div class="timeline">
-                <div class="exp-item">
-          <div class="exp-date">Feb 2025 – Sep 2025</div>
-          <div class="exp-content">
-            <h3>Performance Engineer Analyst</h3>
-            <span class="exp-company">MOVIRI S.p.A. · Milano</span>
-                        <ul class="exp-bullets">
-                            <li>Developed and updated over <strong>50
-Python integrations</strong> between <strong>Splunk</strong> and
-<strong>Dynatrace</strong>, reducing API calls by <strong>30%</strong>
-through logic optimization.</li>
-                            <li>Used <strong>Selenium</strong> for
-automation tasks and validation of performance workflows.</li>
-                            <li>Automated key steps of recurring
-report-generation workflows, <strong>eliminating the manual
-work</strong> for those reports.</li>
-                          </ul>
-                      </div>
-        </div>
-                <div class="exp-item">
-          <div class="exp-date">Apr 2025 – Present</div>
-          <div class="exp-content">
-            <h3>Voting and active member</h3>
-            <span class="exp-company">Politecnico Open Unix Labs
-(POuL) · Milano</span>
-                        <ul class="exp-bullets">
-                            <li>Held the <strong>Git 101</strong> course
-(2026 edition) as a speaker for <strong>300+ students</strong>, covering
-essential concepts.</li>
-                            <li>Assisting the sysadmin team by learning
-<strong>Kubernetes</strong> to support the lab’s infrastructure
-management.</li>
-                          </ul>
-                      </div>
-        </div>
-              </div>
-    </section>
+        <section id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+      </div>
+            <div class="exp-item">
+        <div class="exp-date">Feb 2025 – Sep 2025</div>
+        <div class="exp-content">
+          <h3>Performance Engineer Analyst</h3>
+          <span class="exp-company">MOVIRI S.p.A. · Milan</span>
+                    <ul class="exp-bullets">
+            <li>Developed and updated <strong>50+ Python
+integrations</strong> between <strong>Splunk</strong> and
+<strong>Dynatrace</strong>, reducing API calls by
+<strong>30%</strong>.</li><li>Automated recurring report-generation
+workflows covering <strong>dozens of reports</strong>, saving one
+employee <strong>a full working day per month</strong>.</li>
+          </ul>
+                  </div>
+      </div>
+            <div class="exp-item">
+        <div class="exp-date">Apr 2025 – Present</div>
+        <div class="exp-content">
+          <h3>Member &amp; Course Speaker</h3>
+          <span class="exp-company">Politecnico Open Unix Labs
+(POuL) · Milan</span>
+                    <ul class="exp-bullets">
+            <li>Taught the <strong>Git 101</strong> course (2026
+edition) to <strong>300+ students</strong>.</li>
+          </ul>
+                  </div>
+      </div>
+          </section>
     
-    <!-- ABOUT & SKILLS -->
+    <!-- ABOUT, EDUCATION & SKILLS -->
     <section id="about">
       <div class="about-split">
         <div>
-          <h2>About</h2>
-          <p>I'm Lorenzo D’Ortona, a <b>M.Sc. CS student · Distributed
-Systems &amp; Systems Programming · Go, C, Python</b> based in Milano,
-Italia. I care about clean design, practical security and building things that work well. I like open-source and learning by shipping.</p>
-          
-                    <div style="margin-top: 32px;">
-            <span class="skills-label">Education</span>
-                          <div style="margin-bottom: 16px;">
-                <div style="font-weight: 600; font-size: 0.95rem;">M.Sc.
-in Computer Science and Engineering</div>
-                <div style="color: var(--muted); font-size: 0.9rem;">Politecnico
-di Milano · 2025 – Present</div>
-              </div>
-                          <div style="margin-bottom: 16px;">
-                <div style="font-weight: 600; font-size: 0.95rem;">Exchange
-Semester (incoming)</div>
-                <div style="color: var(--muted); font-size: 0.9rem;">Chalmers
-University of Technology · 2026 – 2027</div>
-              </div>
-                          <div style="margin-bottom: 16px;">
-                <div style="font-weight: 600; font-size: 0.95rem;">B.Sc.
-in Computer Science and Engineering (Final grade: 99/110)</div>
-                <div style="color: var(--muted); font-size: 0.9rem;">Politecnico
-di Milano · 2022 – 2025</div>
-              </div>
-                      </div>
-                  </div>
+          <h2 style="margin-bottom: 20px;">About</h2>
+          <p class="about-text">I’m a Computer Science and Engineering
+master’s student at Politecnico di Milano, and I’ll be on exchange at
+Chalmers from January to June 2027. I like working close to the system
+(kernels, runtimes, data engines) and finding out <em>why</em> something
+is slow or broken before changing it. Recently I’ve been contributing to
+Dandelion, an elastic serverless runtime from ETH Zürich’s EASL, and to
+DuckDB.</p>
+                    <span class="label">Education</span>
+                    <div class="edu">
+            <div class="deg">M.Sc. in Computer Science and Engineering
+(GPA: 28.1/30)</div>
+            <div class="where">Politecnico di Milano · 2025 –
+Present</div>
+            
+          </div>
+                    <div class="edu">
+            <div class="deg">Exchange Student</div>
+            <div class="where">Chalmers University of Technology · Jan
+2027 – Jun 2027</div>
+            
+          </div>
+                    <div class="edu">
+            <div class="deg">B.Sc. in Computer Science and
+Engineering</div>
+            <div class="where">Politecnico di Milano · 2022 – 2025</div>
+            <div class="honors">Angelini Industries Merit Award, 2022
+and 2023 (merit scholarship based on academic grades)</div>
+          </div>
+                            </div>
 
         <div>
-          <h2>Technical Skills</h2>
-          
                     <div class="skills-group">
-            <span class="skills-label">Programming</span>
-            <div class="tags">
-              <span class="tag">Python
-(advanced)</span><span class="tag">C
-(intermediate)</span><span class="tag">C++</span><span class="tag">Go</span><span class="tag">Java</span><span class="tag">SQL</span>
-            </div>
+            <span class="label">Research interests</span>
+            <div class="tags"><span class="tag acc">Distributed
+systems</span><span class="tag acc">Databases &amp; data
+systems</span><span class="tag acc">Systems
+programming</span><span class="tag acc">Large-scale data
+processing</span></div>
           </div>
-          
-                    <div class="skills-group">
-            <span class="skills-label">Automation & Cloud</span>
-            <div class="tags">
-              <span class="tag">Docker</span><span class="tag">Kubernetes
-(k3s)</span><span class="tag">CI/CD (GitHub
-Actions)</span><span class="tag">Selenium</span>
-            </div>
+                              <div class="skills-group">
+            <span class="label">Programming</span>
+            <div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">Go</span><span class="tag">Java</span><span class="tag">SQL</span></div>
           </div>
-          
-                    <div class="skills-group">
-            <span class="skills-label">Languages</span>
-            <div class="tags">
-              <span class="tag">Italian
+                              <div class="skills-group">
+            <span class="label">Infrastructure &amp; tooling</span>
+            <div class="tags"><span class="tag">Linux</span><span class="tag">Git</span><span class="tag">perf</span><span class="tag">Docker</span><span class="tag">Kubernetes
+(k3s)</span><span class="tag">Ansible</span><span class="tag">CI/CD
+(GitHub Actions)</span></div>
+          </div>
+                              <div class="skills-group">
+            <span class="label">Languages</span>
+            <div class="tags"><span class="tag">Italian
 (Native)</span><span class="tag">English (Advanced – TOEIC
-920/990)</span>
-            </div>
-          </div>
-          
-                    <div class="skills-group" style="margin-top: 32px; padding: 20px; background: var(--acc-soft); border-radius: 12px; border: 1px solid var(--acc);">
-            <span class="skills-label" style="color: var(--acc);">Core Competencies</span>
-            <ul style="margin: 0; padding-left: 18px; color: var(--fg); font-size: 0.9rem;">
-              <li style="margin-bottom: 8px;">Algorithms &amp; Data
-Structures</li><li style="margin-bottom: 8px;">Distributed
-Systems</li><li style="margin-bottom: 8px;">Linux</li>
-            </ul>
-          </div>
-          
-                    <div class="skills-group" style="margin-top: 24px;">
-            <span class="skills-label">Research Interests</span>
-            <div class="tags">
-              <span class="tag" style="border-color: var(--acc-soft);">Distributed
-systems</span><span class="tag" style="border-color: var(--acc-soft);">Databases
-&amp; data
-systems</span><span class="tag" style="border-color: var(--acc-soft);">Systems
-programming</span><span class="tag" style="border-color: var(--acc-soft);">Large-scale
-data processing</span>
-            </div>
+920/990)</span></div>
           </div>
                   </div>
       </div>
     </section>
 
-    <!-- OPEN SOURCE -->
-        <section id="opensource">
-      <h2>Open Source Contributions</h2>
-      <div class="grid">
-                <article class="card" style="border-style: dashed;">
-          <h3>DuckDB</h3>
-          <p>Added the duckdb_secret_type_parameters() system table
-function, exposing secret-type parameter schemas via SQL (merged).</p>
-          <div class="links">
-            <a href="https://github.com/duckdb/duckdb/pull/22564" target="_blank" rel="noreferrer">View Pull Request →</a>
-          </div>
-        </article>
-                <article class="card" style="border-style: dashed;">
-          <h3>Dandelion (ETH Zürich EASL)</h3>
-          <p>Fixed ELF parser to respect p_align from program headers
-instead of a hardcoded 4 KB alignment, enabling correct mprotect memory
-protection on aarch64 systems with non-standard page sizes (merged).</p>
-          <div class="links">
-            <a href="https://github.com/eth-easl/dandelion/pull/132" target="_blank" rel="noreferrer">View Pull Request →</a>
-          </div>
-        </article>
-                <article class="card" style="border-style: dashed;">
-          <h3>Prometheus (CNCF)</h3>
-          <p>Improved test coverage for the config validation package
-from 85.4% to 88.8% (PR open).</p>
-          <div class="links">
-            <a href="https://github.com/prometheus/prometheus/pull/18599" target="_blank" rel="noreferrer">View Pull Request →</a>
-          </div>
-        </article>
-                <article class="card" style="border-style: dashed;">
-          <h3>dennwc/varint</h3>
-          <p>Added edge case and overflow tests for ProtoTag and Uvarint
-encoding, bringing coverage to 92.6% (merged).</p>
-          <div class="links">
-            <a href="https://github.com/dennwc/varint/pull/4" target="_blank" rel="noreferrer">View Pull Request →</a>
-          </div>
-        </article>
-              </div>
-    </section>
-    
     <!-- CONTACT -->
-    <section id="contatti" style="text-align: center; padding: 100px 0;">
-      <h2 style="font-size: 2.5rem; letter-spacing: -1px;">Let's build something together.</h2>
-      <p style="color: var(--muted); font-size: 1.2rem; margin-bottom: 40px;">Currently based in Milano,
-Italia. Open to interesting opportunities.</p>
-      <div style="display: flex; justify-content: center; gap: 24px;">
-        <a href="mailto:contact@lorenzodortona.com" class="btn primary">Email Me</a>
-        <a href="https://www.linkedin.com/in/lorenzo-d-ortona-b4b979333/" class="btn">LinkedIn</a>
-        <a href="https://github.com/LorenzoDOrtona" class="btn">GitHub</a>
+    <section id="contact" class="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+      </div>
+      <p>Open to research collaborations and internships in systems and
+data infrastructure. Email is the fastest way to reach me.</p>
+      <div class="cta" style="margin-top: 0;">
+        <a href="mailto:contact@lorenzodortona.com" class="btn primary">contact@lorenzodortona.com</a>
+        <a href="https://github.com/LorenzoDOrtona" class="btn" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/lorenzo-d-ortona-b4b979333/" class="btn" target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="foot">
-      <span>© <span id="y"></span> Lorenzo D’Ortona</span>
+      <span>© <span id="y"></span> Lorenzo
+D’Ortona · generated from a single YAML file</span>
       <div style="display: flex; gap: 20px;">
         <a href="/privacy">Privacy</a>
-        <a href="https://github.com/LorenzoDOrtona/cv" target="_blank">Source Code</a>
+        <a href="https://github.com/LorenzoDOrtona/cv" target="_blank" rel="noreferrer">Source</a>
       </div>
     </div>
   </footer>
