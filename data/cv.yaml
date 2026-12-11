@@ -15,11 +15,11 @@ cv_pdf: "cv.pdf"
 # This helps keep the PDF CV within a single page.
 
 summary:
-  - "M.Sc. Computer Science and Engineering student at Politecnico di Milano, with an upcoming exchange semester at Chalmers University of Technology (Jan–Jun 2027). Builds software systems end to end, from Linux kernel drivers to distributed backends deployed on self-hosted Kubernetes."
+  - "M.Sc. Computer Science and Engineering student at Politecnico di Milano, with an upcoming exchange semester at Chalmers University of Technology (Jan–Jun 2027). Builds software systems end to end, from Linux kernel drivers to backends deployed on self-hosted Kubernetes."
   - "Merged contributor to DuckDB and to Dandelion (ETH Zürich EASL). Interested in building distributed systems, databases, and large-scale data processing."
 
 education:
-  - degree: "M.Sc. in Computer Science and Engineering"
+  - degree: "M.Sc. in Computer Science and Engineering (GPA: 28.1/30)"
     school: "Politecnico di Milano"
     city: "Milan"
     period: "2025 – Present"
@@ -51,7 +51,7 @@ education:
     city: "Milan"
     period: "2022 – 2025"
     cv: true
-    honors: "Angelini Industries Merit Award, 2022 and 2023 (best-performing student, two consecutive years)"
+    honors: "Angelini Industries Merit Award, 2022 and 2023 (merit scholarship based on academic grades)"
 
 
 experience:
@@ -62,7 +62,7 @@ experience:
     cv: true
     bullets:
       - "Developed and updated **50+ Python integrations** between **Splunk** and **Dynatrace**, reducing API calls by **30%**."
-      - "Automated key steps of recurring report-generation workflows, **eliminating the manual work** for those reports."
+      - "Automated recurring report-generation workflows covering **dozens of reports**, saving one employee **a full working day per month**."
   - title: "Member & Course Speaker"
     company: "Politecnico Open Unix Labs (POuL)"
     city: "Milan"
@@ -70,7 +70,6 @@ experience:
     cv: true
     bullets:
       - "Taught the **Git 101** course (2026 edition) to **300+ students**."
-      - "Assisting the sysadmin team by learning **Kubernetes** to support the lab's infrastructure management."
 
 # One entry per project, one item per PR. The PDF prints "repo#number" as text so the
 # reference still reads on paper; the site shows one card per PR.
@@ -81,7 +80,7 @@ open_source:
     prs:
       - number: "22564"
         url: "https://github.com/duckdb/duckdb/pull/22564"
-        description: "Added the duckdb_secret_type_parameters() system table function, exposing secret-type parameter schemas via SQL (merged)."
+        description: "Added the duckdb_secret_type_parameters() system table function, so the parameters each secret type accepts can be queried in SQL instead of looked up in the source code (merged)."
   - project: "Dandelion (ETH Zürich EASL)"
     repo: "eth-easl/dandelion"
     cv: true
@@ -119,10 +118,11 @@ open_source:
 
 projects:
   # Tris Inception first: it is the project closest to the roles you are targeting.
-  # TODO: add one concrete number or finding (e.g. concurrent games tested, deploy time, failure behavior).
-  - name: "Tris Inception — Distributed Game Engine"
-    stack: "Go · React · Docker · Kubernetes (k3s) · CI/CD"
-    summary: "Distributed game engine in Go with a stateless backend, deployed on self-hosted Kubernetes (k3s) through a GitOps pipeline (GitHub Actions), with Traefik ingress and automated TLS."
+  # Framed as an infrastructure project: game state lives in memory in one backend
+  # process, so "distributed" or "stateless" would not survive a look at the code.
+  - name: "Tris Inception — Multiplayer Game on Self-Hosted k3s"
+    stack: "Go · React · PostgreSQL · Ansible"
+    summary: "Ultimate Tic-Tac-Toe (multiplayer and bot) with a Go backend and ~90% test coverage on the game engine. Runs on a self-managed k3s cluster on a VPS provisioned with Ansible: GitOps deploys via GitHub Actions and GHCR, SOPS-encrypted secrets, Traefik ingress, TLS via cert-manager."
     cv: true
     links:
       - label: "Demo"
@@ -133,7 +133,7 @@ projects:
         new_tab: true
   - name: "LSM6DSOX — Linux Kernel IIO Driver"
     stack: "C · Linux Kernel · IIO · Regmap · I2C"
-    summary: "Educational Linux kernel driver for the ST LSM6DSOX 6-axis IMU (accelerometer & gyroscope). Integrated with the Industrial I/O (IIO) subsystem supporting sysfs direct reads, high-speed streaming via triggered kfifo buffers, regmap over I2C, and devm resource management."
+    summary: "Linux kernel driver for the ST LSM6DSOX 6-axis IMU (accelerometer & gyroscope), built for the Advanced Operating Systems course and tested on the physical sensor from a VM. Integrated with the Industrial I/O (IIO) subsystem: sysfs direct reads, streaming via triggered kfifo buffers, regmap over I2C, devm resource management."
     cv: true
     links:
       - label: "Repo"
@@ -162,7 +162,7 @@ projects:
 
 skills:
   programming: ["Python", "C", "C++", "Go", "Java", "SQL"]
-  automation: ["Docker", "Kubernetes (k3s)", "CI/CD (GitHub Actions)"]
+  automation: ["Linux", "Git", "perf", "Docker", "Kubernetes (k3s)", "Ansible", "CI/CD (GitHub Actions)"]
   languages: ["Italian (Native)", "English (Advanced – TOEIC 920/990)"]
   core: ["Algorithms & Data Structures", "Distributed Systems", "Linux"]
   research_interests: ["Distributed systems", "Databases & data systems", "Systems programming", "Large-scale data processing"]
@@ -170,7 +170,7 @@ skills:
 awards:
   - when: "2022, 2023"
     title: "Angelini Industries Merit Award (2x)"
-    description: "Awarded as *Best Performing Student* for two consecutive years."
+    description: "Merit scholarship based on academic grades, awarded two consecutive years."
     link: "https://bestr.it/award/show/POesFfFbR-aHms2YddxMyg"
     cv: false
 
