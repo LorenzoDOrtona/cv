@@ -123,7 +123,7 @@ $if(skills)$
 \section*{Skills}
 \begin{itemize}[leftmargin=0pt, labelsep=0pt, itemsep=1pt]
     \item[] \textbf{Programming:} $for(skills.programming)$$it$$sep$, $endfor$
-    \item[] \textbf{Automation \& DevOps:} $for(skills.automation)$$it$$sep$, $endfor$
+    \item[] \textbf{Infrastructure \& Tooling:} $for(skills.automation)$$it$$sep$, $endfor$
     $if(skills.web)$\item[] \textbf{Web \& Frontend:} $for(skills.web)$$it$$sep$, $endfor$$endif$
     $if(skills.research_interests)$\item[] \textbf{Research Interests:} $for(skills.research_interests)$$it$$sep$, $endfor$$endif$
     \item[] \textbf{Languages:} $for(skills.languages)$$it$$sep$, $endfor$
