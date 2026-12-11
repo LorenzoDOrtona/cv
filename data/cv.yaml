@@ -1,13 +1,11 @@
 name: "Lorenzo D’Ortona"
 headline: "Software Engineer · M.Sc. CS student · Distributed Systems & Systems Programming · Go, C, Python"
-location: "Milano, Italia"
+location: "Milan, Italy · Gothenburg, Sweden (exchange, Jan–Jun 2027)"
 public_email: "contact@lorenzodortona.com"
 github:   { url: "https://github.com/LorenzoDOrtona", label: "LorenzoDOrtona" }
 linkedin: { url: "https://www.linkedin.com/in/lorenzo-d-ortona-b4b979333/", label: "LinkedIn" }
-leetcode: { url: "https://leetcode.com/u/lorenzodortona/", label: "LeetCode" }
 
 # Site-only fields (the PDF template ignores them)
-site_location: "Milano, Italy · Göteborg, Sweden (exchange, Jan–Jun 2027)"
 tagline: "Systems and data infrastructure: runtimes, databases and distributed systems."
 about: "I'm a Computer Science and Engineering master's student at Politecnico di Milano, and I'll be on exchange at Chalmers from January to June 2027. I like working close to the system (kernels, runtimes, data engines) and finding out *why* something is slow or broken before changing it. Recently I've been contributing to Dandelion, an elastic serverless runtime from ETH Zürich's EASL, and to DuckDB."
 contact_note: "Open to research collaborations and internships in systems and data infrastructure. Email is the fastest way to reach me."
@@ -23,7 +21,7 @@ summary:
 education:
   - degree: "M.Sc. in Computer Science and Engineering"
     school: "Politecnico di Milano"
-    city: "Milano"
+    city: "Milan"
     period: "2025 – Present"
     cv: true
     relevant:
@@ -40,82 +38,84 @@ education:
       - name: "Software Engineering 2"
         grade: "28/30"
         learned: ["Distributed systems design, advanced architectural patterns, and rigorous requirements engineering."]
+  # No course list: the courses have not been taken yet.
   - degree: "Exchange Student"
     school: "Chalmers University of Technology"
-    city: "Göteborg, Sweden"
+    city: "Gothenburg, Sweden"
     period: "Jan 2027 – Jun 2027"
     cv: true
-    relevant:
-      - name: "Computational Techniques for Large-Scale Data"
-      - name: "Statistical Learning for Big Data"
-      - name: "Design of AI Systems"
-  - degree: "B.Sc. in Computer Science and Engineering (Final grade: 99/110)"
+  # No course list (the M.Sc. courses carry the grades) and no final grade in the
+  # title: 99/110 is not a selling point. Add it back where an application asks for it.
+  - degree: "B.Sc. in Computer Science and Engineering"
     school: "Politecnico di Milano"
-    city: "Milano"
+    city: "Milan"
     period: "2022 – 2025"
     cv: true
     honors: "Angelini Industries Merit Award, 2022 and 2023 (best-performing student, two consecutive years)"
-    relevant:
-      - name: "Software Engineering project" 
-        grade: "30/30"
-        learned: ["End-to-end Java implementation of a complex board game using RMI/Sockets and MVC."]
-      - name: "Software Engineering" 
-        grade: "29/30"
-        learned: ["Software lifecycle management, UML modeling, and application of Design Patterns."]
-      - name: "Algorithms and Data Structures" 
-        grade: "30/30"
-        learned: ["Complexity analysis, graph theory, and efficient data organization for performance."]
-      - name: "Data Bases" 
-        grade: "30/30"
-        learned: ["Relational model, SQL, and database design."]
 
 
 experience:
   - title: "Performance Engineer Analyst"
     company: "MOVIRI S.p.A."
-    city: "Milano"
+    city: "Milan"
     period: "Feb 2025 – Sep 2025"
     cv: true
     bullets:
       - "Developed and updated **50+ Python integrations** between **Splunk** and **Dynatrace**, reducing API calls by **30%**."
       - "Automated key steps of recurring report-generation workflows, **eliminating the manual work** for those reports."
-  - title: "Voting and active member"
+  - title: "Member & Course Speaker"
     company: "Politecnico Open Unix Labs (POuL)"
-    city: "Milano"
+    city: "Milan"
     period: "Apr 2025 – Present"
     cv: true
     bullets:
-      - "Held the **Git 101** course (2026 edition) as a speaker for **300+ students**, covering essential concepts."
+      - "Taught the **Git 101** course (2026 edition) to **300+ students**."
       - "Assisting the sysadmin team by learning **Kubernetes** to support the lab's infrastructure management."
 
+# One entry per project, one item per PR. The PDF prints "repo#number" as text so the
+# reference still reads on paper; the site shows one card per PR.
 open_source:
   - project: "DuckDB"
-    url: "https://github.com/duckdb/duckdb/pull/22564"
-    description: "Added the duckdb_secret_type_parameters() system table function, exposing secret-type parameter schemas via SQL (merged)."
+    repo: "duckdb/duckdb"
     cv: true
+    prs:
+      - number: "22564"
+        url: "https://github.com/duckdb/duckdb/pull/22564"
+        description: "Added the duckdb_secret_type_parameters() system table function, exposing secret-type parameter schemas via SQL (merged)."
   - project: "Dandelion (ETH Zürich EASL)"
-    url: "https://github.com/eth-easl/dandelion/pull/132"
-    description: "Made the ELF loader honor p_align instead of a hardcoded 4 KB, fixing mprotect on aarch64 kernels with larger pages (merged)."
+    repo: "eth-easl/dandelion"
     cv: true
-  - project: "Dandelion (ETH Zürich EASL)"
-    url: "https://github.com/eth-easl/dandelion/pull/139"
-    description: "Diagnosed a constant ~40 ms stall on multi-item responses (Nagle + delayed ACK) and fixed it with TCP_NODELAY (merged)."
-    cv: true
+    prs:
+      - number: "132"
+        url: "https://github.com/eth-easl/dandelion/pull/132"
+        description: "Made the ELF loader honor p_align instead of a hardcoded 4 KB, fixing mprotect on aarch64 kernels with larger pages (merged)."
+      - number: "139"
+        url: "https://github.com/eth-easl/dandelion/pull/139"
+        description: "Diagnosed a constant ~40 ms stall on multi-item responses (Nagle + delayed ACK) and fixed it with TCP_NODELAY (merged)."
   # Kept on the site only until merged: the PDF and the "Open source" cards list merged work.
   # When it is merged, set cv: true and change "(PR open)" to "(merged)".
   - project: "AutoDock Vina (Forli Lab)"
-    url: "https://github.com/forlilab/AutoDock-Vina/pull/490"
-    description: "Kept the per-atom force in a register in the hottest pair-force loop, removing a dependency through memory: −6.4% cycles on Apple M2 and bit-identical results on 8 docking runs (PR open)."
+    repo: "forlilab/AutoDock-Vina"
     cv: false
+    prs:
+      - number: "490"
+        url: "https://github.com/forlilab/AutoDock-Vina/pull/490"
+        description: "Kept the per-atom force in a register in the hottest pair-force loop, removing a dependency through memory: −6.4% cycles on Apple M2 and bit-identical results on 8 docking runs (PR open)."
   # Kept on the site only: low-impact (test coverage), not worth PDF space next to DuckDB.
   - project: "Prometheus (CNCF)"
-    url: "https://github.com/prometheus/prometheus/pull/18599"
-    description: "Improved test coverage for the config validation package from 85.4% to 88.8% (PR open)."
+    repo: "prometheus/prometheus"
     cv: false
+    prs:
+      - number: "18599"
+        url: "https://github.com/prometheus/prometheus/pull/18599"
+        description: "Improved test coverage for the config validation package from 85.4% to 88.8% (PR open)."
   - project: "dennwc/varint"
-    url: "https://github.com/dennwc/varint/pull/4"
-    description: "Added edge case and overflow tests for ProtoTag and Uvarint encoding, bringing coverage to 92.6% (merged)."
+    repo: "dennwc/varint"
     cv: false
+    prs:
+      - number: "4"
+        url: "https://github.com/dennwc/varint/pull/4"
+        description: "Added edge case and overflow tests for ProtoTag and Uvarint encoding, bringing coverage to 92.6% (merged)."
 
 projects:
   # Tris Inception first: it is the project closest to the roles you are targeting.
@@ -162,7 +162,7 @@ projects:
 
 skills:
   programming: ["Python", "C", "C++", "Go", "Java", "SQL"]
-  automation: ["Docker", "Kubernetes (k3s)", "CI/CD (GitHub Actions)", "Selenium"]
+  automation: ["Docker", "Kubernetes (k3s)", "CI/CD (GitHub Actions)"]
   languages: ["Italian (Native)", "English (Advanced – TOEIC 920/990)"]
   core: ["Algorithms & Data Structures", "Distributed Systems", "Linux"]
   research_interests: ["Distributed systems", "Databases & data systems", "Systems programming", "Large-scale data processing"]

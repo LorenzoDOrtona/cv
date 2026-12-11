@@ -222,16 +222,18 @@
       <div class="contribs">
         $for(open_source)$
         $if(it.cv)$
+        $for(it.prs)$
         <article class="contrib">
-          <div class="project">$it.project$</div>
+          <div class="project">$open_source.project$</div>
           <div class="desc">$it.description$</div>
           <a class="pr" href="$it.url$" target="_blank" rel="noreferrer">View PR →</a>
         </article>
+        $endfor$
         $endif$
         $endfor$
       </div>
       <p class="minor">Also:
-        $for(open_source)$$if(it.cv)$$else$<a href="$it.url$" target="_blank" rel="noreferrer">$it.project$</a> — $it.description$ $endif$$endfor$
+        $for(open_source)$$if(it.cv)$$else$$for(it.prs)$<a href="$it.url$" target="_blank" rel="noreferrer">$open_source.project$</a> — $it.description$ $endfor$$endif$$endfor$
       </p>
     </section>
     $endif$

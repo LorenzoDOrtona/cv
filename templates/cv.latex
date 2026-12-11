@@ -70,8 +70,13 @@ $if(open_source)$
 \section*{Open Source}
 $for(open_source)$
 $if(it.cv)$
-\textbf{$it.project$} \hfill {\footnotesize \href{$it.url$}{\faExternalLink*~PR}} \\
-{\small $it.description$} \par \vspace{1pt}
+\textbf{$it.project$} \hfill {\footnotesize \faGithub~$it.repo$$for(it.prs)$\href{$it.url$}{\#$it.number$}$sep$, $endfor$}
+\begin{itemize}\small
+$for(it.prs)$
+\item $it.description$
+$endfor$
+\end{itemize}
+\vspace{2pt}
 $endif$
 $endfor$
 $endif$
