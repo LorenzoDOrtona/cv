@@ -22,7 +22,7 @@ education:
   - degree: "M.Sc. in Computer Science and Engineering (GPA: 28.1/30)"
     school: "Politecnico di Milano"
     city: "Milan"
-    period: "2025 – Present"
+    period: "2025 – Mar 2028 (expected)"
     cv: true
     relevant:
       - name: "Computing Infrastructures"
@@ -62,7 +62,7 @@ experience:
     cv: true
     bullets:
       - "Developed and updated **50+ Python integrations** between **Splunk** and **Dynatrace**, reducing API calls by **30%**."
-      - "Automated recurring report-generation workflows covering **dozens of reports**, saving one employee **a full working day per month**."
+      - "Automated recurring workflows for **dozens of reports**, saving one employee **a full working day per month**."
   - title: "Member & Course Speaker"
     company: "Politecnico Open Unix Labs (POuL)"
     city: "Milan"
