@@ -13,6 +13,12 @@ on:
 permissions:
   contents: write
 
+# Shared with build-html.yml: both commit to the same branch, so they run one at
+# a time and each pulls the other's commit before pushing its own.
+concurrency:
+  group: commit-generated-files-${{ github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -55,6 +61,14 @@ jobs:
           # This avoids the "invalid pointer" crash caused by Pandoc's sub-process wrapper
           tectonic build/cv.tex
 
+      # The checkout is the commit that triggered the run; the branch may have
+      # moved since (for example, the HTML workflow's commit). A forced push here
+      # used to erase that commit.
+      - name: Catch up with the branch
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: git pull --ff-only origin "$BRANCH"
+
       - name: Copy to repo root
         run: cp build/cv.pdf cv.pdf
 
@@ -64,4 +78,3 @@ jobs:
           commit_message: "chore: update cv.pdf from YAML [skip ci]"
           file_pattern: "cv.pdf"
           branch: ${{ github.ref_name }}
-          push_options: '--force-with-lease'
